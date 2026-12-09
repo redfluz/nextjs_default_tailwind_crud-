@@ -217,7 +217,7 @@ export default function Show({ contact, messages: initialMessages, recent_users,
         };
     }, [showEmojiPicker]);
 
-    const handleSend = async (e: React.FormEvent) => {
+    const handleSend = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if ((!text.trim() && !attachment) || sending) {
             return;
@@ -278,7 +278,7 @@ export default function Show({ contact, messages: initialMessages, recent_users,
         setMessages((prev) => prev.filter((m) => m.id !== message.id));
     };
 
-    const handleStartChat = (e: React.FormEvent) => {
+    const handleStartChat = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (selectedUserId) {
             router.visit(`/messages/${parseInt(selectedUserId)}`);
@@ -645,7 +645,7 @@ export default function Show({ contact, messages: initialMessages, recent_users,
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' && !e.shiftKey) {
                                             e.preventDefault();
-                                            void handleSend(e as unknown as React.FormEvent);
+                                            void handleSend(e as unknown as React.SubmitEvent<HTMLFormElement>);
                                         }
                                     }}
                                 />

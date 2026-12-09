@@ -25,6 +25,7 @@ export async function savePage(input, id, actorId) {
   const event = id ? "updated" : "created";
   const [actor] = await userRepository.getUserName(actorId);
   await activityRepository.insertActivity({
+    actorUserId: actorId,
     actor: actor?.name || "Unknown",
     description: event + " page " + name,
     event,
@@ -38,6 +39,7 @@ export async function deletePage(id, actorId) {
   await pageRepository.deletePage(id);
   const [actor] = await userRepository.getUserName(actorId);
   await activityRepository.insertActivity({
+    actorUserId: actorId,
     actor: actor?.name || "Unknown",
     description: "deleted a page",
     event: "deleted",

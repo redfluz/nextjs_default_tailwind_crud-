@@ -50,12 +50,12 @@ export default function Edit({ user }: Props) {
     const passwordsDoNotMatch = passwordForm.data.password_confirmation.length > 0 && passwordForm.data.password_confirmation !== passwordForm.data.password;
     const passwordFormInvalid = newPasswordTooShort || newPasswordSameAsCurrent || passwordsDoNotMatch;
 
-    const submitEmail = (event: React.FormEvent) => {
+    const submitEmail = (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         emailForm.patch('/profile/email', { onSuccess: () => emailForm.reset('current_password') });
     };
 
-    const submitPassword = (event: React.FormEvent) => {
+    const submitPassword = (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         passwordForm.patch('/profile/password', { onSuccess: () => passwordForm.reset() });
     };

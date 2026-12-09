@@ -7,6 +7,7 @@ export async function authenticate(email, password) {
   if (!user || !await bcrypt.compare(password, user.password)) return null;
   delete user.password;
   await activityRepository.insertActivity({
+    actorUserId: user.id,
     actor: user.name,
     description: "signed in",
     event: "login",
@@ -22,6 +23,7 @@ export async function getCurrentUser(id) {
 export async function signOut(id) {
   const [user] = await authRepository.getUserName(id);
   await activityRepository.insertActivity({
+    actorUserId: id,
     actor: user?.name || "Unknown",
     description: "signed out",
     event: "logout",

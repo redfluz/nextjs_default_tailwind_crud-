@@ -1,0 +1,3 @@
+ALTER TABLE roles ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT 0;
+
+UPDATE roles SET is_admin = 1 WHERE name = 'admin';

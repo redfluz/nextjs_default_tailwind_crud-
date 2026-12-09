@@ -34,7 +34,7 @@ export default function Index({ recent_users, all_users, status, error }: Props)
     const [selectedUserId, setSelectedUserId] = useState('');
     const [deleteContactTarget, setDeleteContactTarget] = useState<User | null>(null);
 
-    const handleStartChat = (e: React.FormEvent) => {
+    const handleStartChat = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (selectedUserId) {
             router.visit(`/messages/${parseInt(selectedUserId)}`);

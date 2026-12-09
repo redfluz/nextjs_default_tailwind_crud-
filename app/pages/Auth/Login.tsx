@@ -11,7 +11,7 @@ export default function Login() {
     });
     const [showPassword, setShowPassword] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         const values = new FormData(e.currentTarget);
         post('/login', {

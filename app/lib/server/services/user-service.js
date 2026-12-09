@@ -16,7 +16,7 @@ export async function saveUser(input, id, actorId) {
   if (!name || !email) throw new AppError("Name and email are required");
   if (!id && password.length < 8) throw new AppError("Password must contain at least 8 characters");
 
-  const [role] = await roleRepository.getRole(roleName);
+  const [role] = await roleRepository.getRoleByName(roleName);
   if (!role) throw new AppError("Selected role does not exist");
   const savedPassword = password ? await bcrypt.hash(password, 10) : "";
   let userId = id;
@@ -30,6 +30,7 @@ export async function saveUser(input, id, actorId) {
   const event = id ? "updated" : "created";
   const [actor] = await userRepository.getUserName(actorId);
   await activityRepository.insertActivity({
+    actorUserId: actorId,
     actor: actor?.name || "Unknown",
     description: event + " user " + name,
     event,
@@ -47,6 +48,7 @@ export async function deleteUser(id, actorId) {
   await userRepository.deleteUser(id);
   const [actor] = await userRepository.getUserName(actorId);
   await activityRepository.insertActivity({
+    actorUserId: actorId,
     actor: actor?.name || "Unknown",
     description: "deleted user " + user.name,
     event: "deleted",

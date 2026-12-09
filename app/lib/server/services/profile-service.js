@@ -16,6 +16,7 @@ export async function updateEmail(input, userId) {
     throw new AppError("Email is already in use");
   }
   await activityRepository.insertActivity({
+    actorUserId: userId,
     actor: user.name,
     description: "updated account email",
     event: "updated",
@@ -34,6 +35,7 @@ export async function updatePassword(input, userId) {
   }
   await profileRepository.updatePassword(userId, await bcrypt.hash(password, 10));
   await activityRepository.insertActivity({
+    actorUserId: userId,
     actor: user.name,
     description: "changed account password",
     event: "updated",

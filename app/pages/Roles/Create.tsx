@@ -3,9 +3,11 @@ import { Head, Link, useForm } from '../../lib/inertia-compat';
 import { ArrowLeft, Save } from 'lucide-react';
 
 import { Nav } from '../../components/nav';
+import { useIsAdmin } from '../../components/auth';
 
 export default function Create() {
-    const { data, setData, post, processing, errors } = useForm({ name: '' });
+    const isAdmin = useIsAdmin();
+    const { data, setData, post, processing, errors } = useForm({ name: '', is_admin: false });
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -41,6 +43,21 @@ export default function Create() {
                         />
                         {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
                     </div>
+
+                    {isAdmin && (
+                        <div>
+                            <label className="flex items-center gap-2 text-sm text-gray-700">
+                                <input
+                                    type="checkbox"
+                                    checked={data.is_admin}
+                                    onChange={(event) => setData('is_admin', event.target.checked)}
+                                    className="rounded border-gray-300 text-red-600 focus:ring-red-500"
+                                />
+                                Administrator role (full access to every page)
+                            </label>
+                            {errors.is_admin && <p className="mt-1 text-sm text-red-600">{errors.is_admin}</p>}
+                        </div>
+                    )}
 
                     <div className="flex items-center gap-3 pt-2">
                         <button

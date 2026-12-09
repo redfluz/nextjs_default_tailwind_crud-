@@ -76,6 +76,7 @@ export const messageService = {
       });
       const [actor] = await userRepository.getUserName(userId);
       await activityRepository.insertActivity({
+        actorUserId: userId,
         actor: actor?.name || "Unknown",
         description: "sent a direct message",
         event: "created",

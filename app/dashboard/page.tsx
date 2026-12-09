@@ -1,23 +1,19 @@
-import { Suspense } from "react";
-import { redirect } from "next/navigation";
+"use client";
+
+import { useEffect, useState } from "react";
 import { Nav } from "../components/nav";
-import { getAuthenticatedUserId } from "../lib/server/authenticated-user.js";
 import { LoadingState } from "../lib/loading";
 import { ArrowUpRight, CodeXml, MessageCircle, CirclePlay, UserRound } from "lucide-react";
-
-export const instant = false;
+import { api } from "../lib/api";
 
 export default function DashboardPage() {
-  return (
-    <Suspense fallback={<LoadingState message="Loading dashboard…" />}>
-      <AuthenticatedDashboard />
-    </Suspense>
-  );
-}
-
-async function AuthenticatedDashboard() {
-  if (!await getAuthenticatedUserId()) redirect("/login");
-
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    api<{ user: unknown }>("/api/auth/me")
+      .then(() => setReady(true))
+      .catch(() => window.location.replace("/login"));
+  }, []);
+  if (!ready) return <LoadingState message="Loading dashboard…" />;
   return (
     <>
       <Nav />

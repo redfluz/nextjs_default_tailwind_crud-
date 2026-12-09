@@ -39,7 +39,18 @@ function useAdminIdentity() {
 }
 export function useAuthUser(): AuthUser | null { return useAdminIdentity()?.user ?? null; }
 export function useRoles(): string[] { const me = useAdminIdentity(); return me?.role ? [me.role] : []; }
-export function useNav(): NavEntry[] { return defaultNav; }
+export function useNav(): NavEntry[] { return (useAdminIdentity()?.nav as NavEntry[] | undefined) ?? defaultNav; }
+export function useIsAdmin(): boolean { return useAdminIdentity()?.is_admin ?? false; }
+export interface PageAccess { route_path: string; can_read: boolean; can_add: boolean; can_update: boolean; can_remove: boolean }
+export function usePageAccess(routePath: string): PageAccess | null {
+  const [access, setAccess] = useState<PageAccess | null>(null);
+  useEffect(() => {
+    void api<PageAccess>(`/api/pages/access?route=${encodeURIComponent(routePath)}`)
+      .then(setAccess)
+      .catch(() => setAccess(null));
+  }, [routePath]);
+  return access;
+}
 export function useMessageNotifications(): { unreadCount: number; messages: UnreadMessageNotice[] } {
   const [unreadCount, setUnreadCount] = useState(0);
   const [messages, setMessages] = useState<UnreadMessageNotice[]>([]);

@@ -1,6 +1,6 @@
 "use client";
 import { Head, Link, router } from '../../lib/inertia-compat';
-import { Pencil, Trash2, UserPlus } from 'lucide-react';
+import { Pencil, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
 
 import { confirmDialog } from '../../components/confirmDialog';
 import { Flash } from '../../components/flash';
@@ -9,6 +9,7 @@ import { Nav } from '../../components/nav';
 interface Role {
     id: number;
     name: string;
+    is_admin: boolean;
 }
 
 interface Props {
@@ -76,7 +77,15 @@ export default function Index({ roles, status, error }: Props) {
                             {roles.map((role) => (
                                 <tr key={role.id} className="hover:bg-gray-50">
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                        {role.name}
+                                        <span className="inline-flex items-center gap-2">
+                                            {role.name}
+                                            {role.is_admin && (
+                                                <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-red-700">
+                                                    <ShieldCheck size={12} aria-hidden="true" />
+                                                    Admin
+                                                </span>
+                                            )}
+                                        </span>
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <div className="flex items-center justify-end gap-2">

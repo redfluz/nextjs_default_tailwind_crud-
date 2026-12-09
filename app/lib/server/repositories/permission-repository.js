@@ -7,6 +7,18 @@ export const permissionRepository = {
       [userId, routePath, action],
     );
   },
+  nav(userId) {
+    return rows(
+      "SELECT g.name,g.route_path,g.icon,p.can_read,p.can_add,p.can_update,p.can_remove FROM users u JOIN page_permissions p ON p.role_id=u.role_id JOIN pages g ON g.id=p.page_id WHERE u.id=? AND p.can_read=1 ORDER BY g.page_order",
+      [userId],
+    );
+  },
+  pageAccess(userId, routePath) {
+    return rows(
+      "SELECT g.route_path,p.can_read,p.can_add,p.can_update,p.can_remove FROM users u JOIN page_permissions p ON p.role_id=u.role_id JOIN pages g ON g.id=p.page_id WHERE u.id=? AND g.route_path=?",
+      [userId, routePath],
+    );
+  },
   async getPermissionGrid() {
     const [roles, pages, permissions] = await Promise.all([
       rows("SELECT id,name FROM roles ORDER BY name"),

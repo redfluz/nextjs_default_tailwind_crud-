@@ -5,10 +5,12 @@ import { ArrowLeft, Ban, Save, Trash2 } from 'lucide-react';
 import { confirmDialog } from '../../components/confirmDialog';
 import { Flash } from '../../components/flash';
 import { Nav } from '../../components/nav';
+import { useIsAdmin } from '../../components/auth';
 
 interface Role {
     id: number;
     name: string;
+    is_admin: boolean;
 }
 
 interface Props {
@@ -20,8 +22,10 @@ interface Props {
 }
 
 export default function Edit({ role, locked, status, error }: Props) {
+    const isAdmin = useIsAdmin();
     const { data, setData, put, processing, errors } = useForm({
         name: role.name,
+        is_admin: role.is_admin,
     });
 
     const handleDelete = async () => {
@@ -74,6 +78,21 @@ export default function Edit({ role, locked, status, error }: Props) {
                         {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
                     </div>
 
+                    {isAdmin && (
+                        <div>
+                            <label className="flex items-center gap-2 text-sm text-gray-700">
+                                <input
+                                    type="checkbox"
+                                    checked={data.is_admin}
+                                    onChange={(event) => setData('is_admin', event.target.checked)}
+                                    className="rounded border-gray-300 text-red-600 focus:ring-red-500"
+                                />
+                                Administrator role (full access to every page)
+                            </label>
+                            {errors.is_admin && <p className="mt-1 text-sm text-red-600">{errors.is_admin}</p>}
+                        </div>
+                    )}
+
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                         <button
                             type="submit"
@@ -84,7 +103,7 @@ export default function Edit({ role, locked, status, error }: Props) {
                             Save
                         </button>
 
-                        {locked ? (
+                        {locked || role.is_admin ? (
                             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 border border-gray-300 rounded-md font-semibold text-xs text-gray-500 uppercase tracking-widest">
                                 <Ban size={14} aria-hidden="true" />
                                 Cannot delete

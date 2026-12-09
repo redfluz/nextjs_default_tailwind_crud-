@@ -29,7 +29,7 @@ export default function Edit({ user, roles, current_role }: Props) {
     });
     const [showPassword, setShowPassword] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         put(`/users/${user.id}`);
     };

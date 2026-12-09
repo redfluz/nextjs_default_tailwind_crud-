@@ -10,5 +10,5 @@ export default function EditRoleRoute({ id }: { id: string }) {
   const [role, setRole] = useState<Role | null>(null);
   useEffect(() => { api<Role[]>("/api/roles").then((roles) => setRole(roles.find((item) => item.id === Number(id)) ?? null)).catch(() => window.location.assign("/login")); }, [id]);
   if (!role) return <LoadingState message="Loading role…" />;
-  return <Edit role={role} locked={role.name === "admin"} status={null} error={null}/>;
+  return <Edit role={role} locked={role.is_admin} status={null} error={null}/>;
 }

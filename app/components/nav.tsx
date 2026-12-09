@@ -74,8 +74,19 @@ export function Nav() {
         <header className="bg-white border-b border-gray-200">
             <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
                 <nav className="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap" aria-label="Main">
+                    <Link
+                        href="/dashboard"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ease-in-out duration-150 ${
+                            url === '/dashboard' || url.startsWith('/dashboard/')
+                                ? 'bg-gray-100 text-gray-900'
+                                : 'text-gray-500 hover:bg-gray-100 hover:text-gray-900'
+                        }`}
+                    >
+                        <LayoutDashboard size={16} aria-hidden="true" />
+                        Dashboard
+                    </Link>
                     {nav
-                        .filter((page) => page.route_path !== '/messages')
+                        .filter((page) => page.route_path !== '/messages' && page.route_path !== '/dashboard')
                         .map((page) => {
                             const active = url === page.route_path || url.startsWith(page.route_path + '/');
                             return (

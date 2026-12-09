@@ -2,7 +2,7 @@
 import { Head, Link, router } from '../../lib/inertia-compat';
 import { FileText, Pencil, Printer, Trash2, UserPlus } from 'lucide-react';
 
-import { useNav } from '../../components/auth';
+import { usePageAccess } from '../../components/auth';
 import { confirmDialog } from '../../components/confirmDialog';
 import { Nav } from '../../components/nav';
 
@@ -20,8 +20,7 @@ interface Props {
 }
 
 export default function Index({ users, status }: Props) {
-    const nav = useNav();
-    const navPage = nav.find((p) => p.route_path === '/users');
+    const pageAccess = usePageAccess('/users');
 
     const handleDelete = async (id: number, name: string) => {
         const confirmed = await confirmDialog({
@@ -46,7 +45,7 @@ export default function Index({ users, status }: Props) {
                     <h1 className="text-3xl font-bold text-gray-900">Users</h1>
 
                     <div className="flex items-center gap-3">
-                        {(navPage?.can_add ?? false) && (
+                        {(pageAccess?.can_add ?? false) && (
                             <a
                                 href="/users/export/pdf"
                                 className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150"
@@ -56,7 +55,7 @@ export default function Index({ users, status }: Props) {
                             </a>
                         )}
 
-                        {(navPage?.can_add ?? false) && (
+                        {(pageAccess?.can_add ?? false) && (
                             <Link
                                 href="/users/create"
                                 className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 active:bg-red-900 focus:outline-none focus:border-red-900 focus:ring ring-red-300 disabled:opacity-25 transition ease-in-out duration-150"
@@ -88,7 +87,7 @@ export default function Index({ users, status }: Props) {
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Created At
                                 </th>
-                                {((navPage?.can_update ?? false) || (navPage?.can_remove ?? false)) && (
+                                {((pageAccess?.can_update ?? false) || (pageAccess?.can_remove ?? false)) && (
                                     <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                                         Actions
                                     </th>
@@ -105,10 +104,10 @@ export default function Index({ users, status }: Props) {
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                         {user.created_at ? new Date(user.created_at).toLocaleDateString() : '—'}
                                     </td>
-                                    {((navPage?.can_update ?? false) || (navPage?.can_remove ?? false)) && (
+                                    {((pageAccess?.can_update ?? false) || (pageAccess?.can_remove ?? false)) && (
                                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                             <div className="flex items-center justify-end gap-2">
-                                                {(navPage?.can_update ?? false) && (
+                                                {(pageAccess?.can_update ?? false) && (
                                                     <Link
                                                         href={`/users/${user.id}/edit`}
                                                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150"
@@ -117,7 +116,7 @@ export default function Index({ users, status }: Props) {
                                                         Edit
                                                     </Link>
                                                 )}
-                                                {(navPage?.can_remove ?? false) && (
+                                                {(pageAccess?.can_remove ?? false) && (
                                                     <button
                                                         onClick={() => handleDelete(user.id, user.name)}
                                                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-600 rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150"

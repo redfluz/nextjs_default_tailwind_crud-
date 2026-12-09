@@ -5,7 +5,7 @@ export type User = {
 	role: string;
 	created_at?: string;
 };
-export type Role = { id: number; name: string };
+export type Role = { id: number; name: string; is_admin: boolean };
 export type Page = {
 	id: number;
 	name: string;
@@ -45,4 +45,4 @@ export type Message = {
 	created_at: string;
 	sender_name: string;
 };
-export type Me = { user: User; role: string; unread_count: number };
+export type Me = { user: User; role: string; is_admin: boolean; nav?: NavPage[]; unread_count: number };

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import NextLink from "next/link";
-import type { ComponentProps, FormEvent } from "react";
+import type { ComponentProps, SubmitEvent } from "react";
 import { api } from "./api";
 
 export function Head({ title }: { title?: string }) {
@@ -102,4 +102,4 @@ export function usePage() {
   return { props: { status: null, error: null } };
 }
 
-export function preventDefault(event: FormEvent) { event.preventDefault(); }
+export function preventDefault(event: SubmitEvent<HTMLFormElement>) { event.preventDefault(); }

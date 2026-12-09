@@ -1,8 +1,14 @@
 import { deletePage, listPages, savePage } from "../services/page-service.js";
 import { fail, idOf, json } from "../http.js";
-import { requirePageAccess } from "../services/authorization-service.js";
+import { pageAccess, requirePageAccess } from "../services/authorization-service.js";
 
 export async function handlePages(request, route, method, userId) {
+  if (route === "/pages/access" && method === "GET") {
+    const routePath = new URL(request.url).searchParams.get("route") || "";
+    if (!routePath) return fail("Provide a route");
+    return json(await pageAccess(userId, routePath));
+  }
+
   const match = /^\/pages(?:\/([^/]+))?$/.exec(route);
   if (!match) return null;
 

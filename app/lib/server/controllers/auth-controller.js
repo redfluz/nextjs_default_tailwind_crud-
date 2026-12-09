@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { authenticate, getCurrentUser, signOut } from "../services/auth-service.js";
 import { fail, json } from "../http.js";
+import { permissionRepository } from "../repositories/permission-repository.js";
 import { signSession } from "../session.js";
 
 function isSecureRequest(request) {
@@ -30,7 +31,7 @@ export async function handleAuth(request, route, method, userId) {
     case "GET /auth/me": {
       const user = await getCurrentUser(userId);
       if (!user) return fail("Sign in again", 401);
-      return json({ user, role: user.role, unread_count: user.unread_count });
+      return json({ user, role: user.role, is_admin: Boolean(user.is_admin), nav: await permissionRepository.nav(userId), unread_count: user.unread_count });
     }
 
     case "POST /auth/logout":
